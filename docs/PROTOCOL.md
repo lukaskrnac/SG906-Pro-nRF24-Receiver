@@ -91,10 +91,24 @@ This document summarizes the reverse-engineered wireless protocol of the **ZLRC 
 | `3` | **Pitch** (Elevator) | `0x01..0xFF` (center `0x80` = 128) |
 | `4` | **Throttle** | `0x01..0xFF` (center `0x80` = 128) |
 | `5` | **Yaw** (Rudder) | `0x01..0xFF` (center `0x80` = 128) |
-| `6..9` | Buttons / mode flags / stick-corner commands | Bitfields (`B9` bit `0x20` triggers on stick corner) |
+| `6..9` | **Buttons / mode flags** | See bitfield table below |
 | `10..12` | Trims / auxiliary | `0x80` default |
 | `13..16` | Controller 4-byte `txAddr` | Matches bind packet |
 | `17` | **Checksum** | `sum(B0..B16) & 0xFF` |
+
+#### Button & Flag Bitfields (`B6..B9`)
+
+| Byte | Mask / Values | Behavior | Controller Button / Function |
+|---|---|---|---|
+| `B6` | `0x10` | Pulse (~0.68 s) | **Auto Takeoff / Land** |
+| `B7` | `0x01` | Toggle | **RTH** (Return to Home) |
+| `B7` | `0x02` | Pulse (~0.68 s) | **Headless Mode** |
+| `B8` | `0x05 ↔ 0x06` | Toggle | **Speed Mode Switch** |
+| `B9` | `0x01` | Toggle | **Video Record** |
+| `B9` | `0x02` | Pulse | **Photo** (Camera Shutter) |
+| `B9` | `0x04` | Pulse (~0.27 s) | **Camera Tilt Down** |
+| `B9` | `0x08` | Pulse (~0.23 s) | **Camera Tilt Up** |
+| `B9` | `0x20` | State / Command | **Stick-corner command** (e.g. arm / calibration) |
 
 ### 3.3 Bind ACK — Drone → Controller (`0x5A`, 6 bytes)
 
