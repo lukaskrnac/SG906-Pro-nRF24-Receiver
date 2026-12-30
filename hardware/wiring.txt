@@ -1,0 +1,24 @@
+Arduino Nano <-> nRF24L01+ Wiring
+=================================
+
+  nRF24L01+ (Top view, pin header facing up)
+  +-------------------+
+  | [1 GND]  [2 VCC ] |  <-- Solder 10 uF electrolytic cap across 1 & 2!
+  | [3 CE ]  [4 CSN ] |
+  | [5 SCK]  [6 MOSI] |
+  | [7 MISO] [8 IRQ ] |
+  +-------------------+
+
+  Pin 1 (GND)  ---> Arduino GND
+  Pin 2 (VCC)  ---> Arduino 3.3V  (NEVER 5V!)
+  Pin 3 (CE)   ---> Arduino D9    (Required for RX/TX switching)
+  Pin 4 (CSN)  ---> Arduino D10   (Required for SPI framing)
+  Pin 5 (SCK)  ---> Arduino D13
+  Pin 6 (MOSI) ---> Arduino D11
+  Pin 7 (MISO) ---> Arduino D12
+  Pin 8 (IRQ)  ---> Not connected
+
+Notes:
+- Keep Dupont wires short (< 15 cm) for clean 4 MHz SPI signaling.
+- If using an nRF24L01+ PA+LNA module, power it from an external 3.3V regulator
+  (the Nano's onboard 3.3V pin cannot supply enough current for PA+LNA TX bursts).
