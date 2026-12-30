@@ -4,7 +4,7 @@ A standalone, zero-dependency Arduino receiver for the **ZLRC SG906 Pro** drone 
 
 It supports:
 - **Standalone Auto-Bind** (no original drone needed)
-- **Full Stick & Button Decoding** (`Roll`, `Pitch`, `Throttle`, `Yaw`, switches)
+- **Full Stick & Button Decoding** (`Roll`, `Pitch`, `Throttle`, `Yaw`, Speed, RTH, Headless, Auto Takeoff, Photo, Video, Camera Tilt Up/Down)
 - **Bidirectional Telemetry to the Controller's LCD** (altitude, distance, battery %, satellites, signal bars) via software-emulated XN297L Enhanced Auto-ACK
 - **No external libraries** (uses only built-in `<SPI.h>`)
 
@@ -64,7 +64,7 @@ Reverse-engineered via SPI logic analyzer captures and over-the-air nRF24L01+ sn
 - **On-Air Format:** XN297 scrambled address without bit-reversal (MSB-first `^ xn297_scramble[0..3]`), **10-bit PCF** (`7-bit length + 2-bit PID + 1-bit NO_ACK`), bit-reversed payload, and **CRC-16-CCITT** (`poly=0x1021`, `init=0xFFFF`, `xorout=0xFFFF`) computed over unscrambled bits before scrambling.
 - **Software ACK Timing:** Real drone ACK arrives at `~626 µs` after TX, leaving plenty of headroom for a 16 MHz Arduino Nano with precomputed RAM ACK buffers to respond reliably on nRF24L01+.
 
-See [`docs/PROTOCOL.md`](docs/PROTOCOL.md) for the complete byte-by-byte specification.
+See [`docs/PROTOCOL.md`](docs/PROTOCOL.md) for the complete byte-by-byte specification (including full button bitfields and LCD telemetry mapping).
 
 ---
 
